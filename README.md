@@ -1,10 +1,16 @@
 # Codex Desktop from iPhone
 
-[Read the case study](https://matthewsakhno.com/codex-safari-bridge/) · [Open the offline interface demo](demo/index.html) · [Technical report (PDF)](report/safari-bridge.pdf) · [LaTeX source](report/safari-bridge.tex)
+[Try the demo](https://matthewsakhno.com/portfolio-assets/codex-safari-workflow-demo.html) · [Read the case study](https://matthewsakhno.com/codex-safari-bridge/) · [Technical report (PDF)](report/safari-bridge.pdf) · [LaTeX source](report/safari-bridge.tex)
 
 I wanted to check an existing Codex Desktop conversation from my iPhone without starting a second conversation. I adapted the mobile interface of [jianmosier/codex-remote-iphone](https://github.com/jianmosier/codex-remote-iphone) for a private Safari workflow on my Mac.
 
-The public demo is a separate, offline reconstruction with sample messages. Download `demo/index.html` and open it in a browser to try the chat picker, output pane, and queued-message interaction.
+## Try the interface
+
+1. Open the [live demo](https://matthewsakhno.com/portfolio-assets/codex-safari-workflow-demo.html), or save the [standalone HTML file](https://raw.githubusercontent.com/MatthewSak/codex-safari-bridge/main/demo/index.html) as `index.html` and open it in your browser. The file works offline.
+2. Select **Camera mount review**, type a follow-up, and click **Queue sample message**. Your message appears in the selected thread.
+3. Switch to **Rover bring-up notes** and back to see that each thread keeps its own queue. Open **Connection details** to see the demo’s connection state.
+
+The demo contains two fictional conversations. It keeps queued messages in page memory until you reload or close the tab. The HTML bundles its CSS and JavaScript and uses no dependencies, account, or network requests after the page loads. It runs without a Mac bridge, access to real conversations, or a connection to Codex.
 
 ## Architecture
 
@@ -29,9 +35,7 @@ The desktop kept ownership of the conversation. The phone UI showed the selected
 
 This was a December 2026 prototype. The host needed to be signed in, awake and connected. I did not test a reboot followed by unattended reconnect. Tailscale's standalone macOS client runs in the user login session. [Tailscale documentation](https://tailscale.com/docs/how-to/run-unattended)
 
-## Reproducing the interface demo
-
-The demo is one HTML file with bundled CSS and JavaScript. It uses no packages or network calls. It does not pair with a Mac, read real conversations, or send messages to Codex.
+## Original bridge
 
 For the original bridge, follow the upstream project's installation and device approval steps. OpenAI also documents its [official remote workflow](https://developers.openai.com/blog/mastering-codex-remote-for-engineering).
 
