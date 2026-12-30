@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Codex mobile workflow · Offline demo</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #10191a; color: #eef4ed; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 18px 12px; }
+    main { max-width: 720px; margin: auto; }
+    h1 { font-size: clamp(24px, 5vw, 34px); line-height: 1.12; margin: 4px 0 8px; }
+    header p { color: #b7c8c0; margin: 0 0 16px; }
+    .demo { border: 1px solid #41524b; border-radius: 18px; background: #151f1f; overflow: hidden; }
+    .toolbar { padding: 12px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; border-bottom: 1px solid #35443e; }
+    .toolbar > div { flex: 1 1 200px; min-width: 0; }
+    label { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 650; color: #b7c8c0; }
+    select, textarea { width: 100%; }
+    select, button, textarea { color: inherit; background: #1e2d2b; border: 1px solid #566e64; border-radius: 9px; font: inherit; min-height: 44px; padding: 8px 11px; }
+    select, button, summary { cursor: pointer; }
+    :focus-visible { outline: 2px solid #bbf69e; outline-offset: 3px; }
+    button[type=submit] { background: #bbf69e; color: #10191a; font-weight: 700; }
+    details { margin: 12px; color: #b7c8c0; }
+    summary { color: #bbf69e; min-height: 36px; }
+    #thread { min-height: 220px; max-height: 42vh; overflow-y: auto; padding: 8px 12px; margin: 0; list-style: none; }
+    .message { border: 1px solid #35443e; border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .message strong { color: #cfbdfa; margin-right: 8px; }
+    .user strong { color: #bbf69e; }
+    form { border-top: 1px solid #35443e; padding: 12px; }
+    .submit-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+    #notice { color: #b7c8c0; font-size: 14px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Codex mobile workflow</h1>
+    <p>Offline interface demo with sample conversations.</p>
+  </header>
+  <section class="demo" aria-label="Mobile conversation demo">
+    <div class="toolbar">
+      <div>
+        <label for="picker">Conversation</label>
+        <select id="picker">
+          <option value="rover">Rover bring-up notes</option>
+          <option value="cad">Camera mount review</option>
+        </select>
+      </div>
+    </div>
+    <details>
+      <summary>Connection details</summary>
+      <p>Local demo. No bridge or desktop is connected.</p>
+    </details>
+    <ol id="thread" aria-label="Sample conversation"></ol>
+    <form id="composer">
+      <label for="draft">Message</label>
+      <textarea id="draft" rows="2" maxlength="500" required placeholder="Add a sample follow-up"></textarea>
+      <div class="submit-row">
+        <button type="submit">Queue sample message</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+  </section>
+</main>
+<script>
+  const picker = document.querySelector("#picker");
+  const thread = document.querySelector("#thread");
+  const draft = document.querySelector("#draft");
+  const notice = document.querySelector("#notice");
+  const conversations = new Map([
+    ["rover", [
+      { author: "You", body: "Summarize what we need to check before powering the motors." },
+      { author: "Codex", body: "Start with polarity and continuity. Leave the motor supply disconnected while checking the encoder signals." }
+    ]],
+    ["cad", [
+      { author: "You", body: "What should I inspect on the camera mount drawing?" },
+      { author: "Codex", body: "Check cable clearance at the full steering angle, access to the screws, and whether the camera can be removed." }
+    ]]
+  ]);
+  function show() {
+    thread.replaceChildren();
+    for (const message of conversations.get(picker.value)) {
+      const item = document.createElement("li");
+      item.className = message.author === "You" ? "message user" : "message";
+      const name = document.createElement("strong");
+      name.textContent = message.author;
+      item.append(name, document.createTextNode(message.body));
+      thread.append(item);
+    }
+    thread.scrollTop = thread.scrollHeight;
+  }
+  picker.addEventListener("change", () => {
+    notice.textContent = "";
+    show();
+  });
+  document.querySelector("#composer").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const body = draft.value.trim();
+    if (!body) return;
+    conversations.get(picker.value).push({ author: "You", body });
+    notice.textContent = "Added to the local demo queue.";
+    draft.value = "";
+    show();
+    draft.focus();
+  });
+  show();
+</script>
+</body>
+</html>
