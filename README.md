@@ -1,6 +1,6 @@
 # Codex Desktop from iPhone
 
-[Read the case study](https://matthewsakhno.com/codex-safari-bridge/) · [Open the offline interface demo](demo/index.html)
+[Read the case study](https://matthewsakhno.com/codex-safari-bridge/) · [Open the offline interface demo](demo/index.html) · [Technical report (PDF)](report/safari-bridge.pdf) · [LaTeX source](report/safari-bridge.tex)
 
 I wanted to check an existing Codex Desktop conversation from my iPhone without starting a second conversation. I adapted the mobile interface of [jianmosier/codex-remote-iphone](https://github.com/jianmosier/codex-remote-iphone) for a private Safari workflow on my Mac.
 

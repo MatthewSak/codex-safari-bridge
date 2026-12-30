@@ -1,0 +1,54 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{blue}{HTML}{205170}
+\definecolor{panel}{HTML}{EFF5F8}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=blue,
+  pdftitle={Codex Desktop from iPhone},
+  pdfauthor={Matthew Sakhno}
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+
+\newcommand{\nodebox}[2]{%
+  \fcolorbox{blue}{panel}{\parbox[c][0.55in][c]{1.39in}{%
+    \centering\textbf{#1}\\[-1pt]\small #2}}%
+}
+
+\begin{document}
+{\LARGE\bfseries Codex Desktop from iPhone}\par
+{\large Matthew Sakhno\hfill December 2026}
+
+\section*{Goal}
+I wanted to check an existing Codex Desktop conversation from my iPhone. I adapted the mobile interface of \href{https://github.com/jianmosier/codex-remote-iphone}{Jianmosier's Codex Remote iPhone project} so I could switch conversations, read output and queue follow-ups in Safari. The Mac continued to run the conversation.
+
+\section*{Architecture}
+\begin{center}
+\setlength{\fboxsep}{5pt}
+\nodebox{iPhone Safari}{Chat picker and composer}\enspace
+$\leftrightarrow$\enspace
+\nodebox{Mac bridge}{Approved private pairing}\enspace
+$\leftrightarrow$\enspace
+\nodebox{Codex Desktop}{Conversation and queue}
+\end{center}
+The paired bridge returned conversation output to Safari and passed queued follow-ups to the selected desktop conversation.
+
+\section*{Verification}
+\begin{itemize}
+  \setlength{\itemsep}{3pt}
+  \item Checked the mobile layout at 320\,px and 390\,px. The composer fit and the page had no horizontal overflow.
+  \item Exercised chat switching, message queuing and the connection details panel in mobile preview.
+  \item Compared the assets served by the bridge with the new build and verified that the existing process and pairing survived the update.
+  \item Verified Tailscale's Start on Login setting in the active Mac session. The host needed to be signed in, awake and connected. Reconnection after an unattended reboot remains untested.
+\end{itemize}
+
+\section*{Public demo}
+The separate \href{https://matthewsakhno.com/portfolio-assets/codex-safari-workflow-demo.html}{offline interface demo} uses fictional threads and keeps its queue in page memory. It runs without a network connection or a Mac bridge. The source and a description of the interface are available in the \href{https://github.com/MatthewSak/codex-safari-bridge}{project repository} and the \href{https://matthewsakhno.com/codex-safari-bridge/}{portfolio case study}.
+
+\end{document}
