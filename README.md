@@ -14,13 +14,9 @@ The demo contains two fictional conversations. It keeps queued messages in page 
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    P["iPhone Safari"] -->|"Private network and approved pairing"| B["Mac bridge"]
-    B -->|"Desktop conversation queue"| D["Existing Codex Desktop thread"]
-    D -->|"Conversation output"| B
-    B -->|"Updates"| P
-```
+<img src="docs/diagrams/phone-to-desktop-bridge.png" width="445" alt="iPhone Safari reaches the paired Mac bridge, which queues input to the existing Codex Desktop thread and returns updates.">
+
+[Editable diagram source](docs/diagrams/phone-to-desktop-bridge.mmd)
 
 The desktop kept ownership of the conversation. The phone UI showed the selected thread, the status of the bridge, and the message composer. A chat picker switched between available conversations. I moved connection details into their own panel and adjusted the narrow-screen layout so the composer stayed reachable while reading output.
 
